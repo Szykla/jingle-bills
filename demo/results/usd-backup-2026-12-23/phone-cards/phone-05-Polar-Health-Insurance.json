@@ -1,0 +1,30 @@
+{
+ "pending": {
+  "seal_id": "seal_a8b3e83acef9",
+  "template": "bank-put",
+  "sandbox": "elf-courier",
+  "intent_sha256s": [
+   "82010fc514774b773f4e5e3430b70f1b99e481f0aa51903e0043eeca276c95b8"
+  ],
+  "policy_diff_sha256": "980d1f629dd8cd2217c34ca1d6c3d0a4c06ea523178880e80023a69159b63184"
+ },
+ "title": "Pay $412.80 (1 bill)",
+ "flags": [
+  {
+   "text": "KNOWN PAYEES, USUAL AMOUNTS",
+   "level": "calm"
+  }
+ ],
+ "lines": [
+  {
+   "payee": "Polar Health Insurance",
+   "account": "992000341-5561980312",
+   "amount_minor": 41280,
+   "currency": "USD"
+  }
+ ],
+ "sandbox": "elf-courier",
+ "ttl": 60,
+ "agent_says": "pay: Known payee; account and QR match; usual amount.",
+ "policy_diff_text": "+ elf-courier may PUT 172.25.53.109:8766/v1/payments/82010fc514774b773f4e5e3430b…\n+ elf-courier may GET 172.25.53.109:8766/v1/payments/82010fc514774b773f4e5e3430b…"
+}

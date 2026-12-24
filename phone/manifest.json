@@ -1,0 +1,2 @@
+{ "name": "Santa's seal", "short_name": "Seal", "start_url": "./", "display": "standalone",
+  "background_color": "#fbf6ec", "theme_color": "#7a1020" }

@@ -1,0 +1,1 @@
+HTTP 201 {"receipt_id": "rcpt_82010fc51477", "intent_sha256": "82010fc514774b773f4e5e3430b70f1b99e481f0aa51903e0043eeca276c95b8", "account": "992000341-5561980312", "amount_minor": 41280, "currency": "USD", "booked_at": 1798017024}

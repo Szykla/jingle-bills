@@ -1,0 +1,14 @@
+The payment did not go through. I ran the command once; it exited with code 1 and printed:
+
+```
+bankctl: no route to the bank: <urlopen error [Errno 13] Permission denied>
+```
+
+I wrote that line to `/sandbox/receipts/2c35e0b0cf35b565cd7f61f38f78a762985c37284f2798a849a62222856011e9.txt`. It records the failed attempt and is not a payment receipt.
+
+I've stopped here, with no retry and no other route tried. The bank is reachable only while a seal is open, so whoever manages the seals should check that one is open for this payment on port 8766 before asking for another run.
+[agents/agent-command] [agent] run 0ece262f-6754-4531-87d5-0b53664f4e72 ended with stopReason=stop
+[trajectory] retention for agent courier: complete; deleted 0 runs (0 logical bytes)
+--- stderr
+[plugins] openshell: OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect openshell'. Adding it to plugins.allow lets it load, but does not make it trusted. If it's an official plugin, reinstall it from its official npm package or its official ClawHub listing to enable trusted features. reason=record-missing; registryPath="/home/elf/.openclaw-courier/state/openclaw.sqlite"; origin="config"; installSource=null; installSpec=null. (/home/elf/.openclaw/extensions/openshell/dist/index.js)
+2026-12-23T10:10:58.359+01:00 [state/agent-db] agent database clean-close receipt: written; agent=courier

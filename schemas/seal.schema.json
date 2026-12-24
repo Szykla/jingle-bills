@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Szykla/jingle-bills/schemas/seal.schema.json",
+  "title": "Seal (signed lease grant)",
+  "description": "The exact thing Santa's phone signs. The Gatekeeper renders it from a lease template; no agent writes it. signature = Ed25519 over sha256(canonical JSON of `grant`).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["grant", "signature", "key_id"],
+  "properties": {
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "seal_id", "template", "sandbox", "intent_sha256s", "policy_diff_sha256", "issued_at", "expires_at", "counter"],
+      "properties": {
+        "version": { "const": 1 },
+        "seal_id": { "type": "string", "pattern": "^seal_[0-9a-z]{12}$" },
+        "template": { "enum": ["bank-put", "registry-get"] },
+        "sandbox": { "enum": ["elf-mailroom", "elf-books", "elf-courier"] },
+        "intent_sha256s": { "type": "array", "minItems": 1, "maxItems": 20, "uniqueItems": true, "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" } },
+        "policy_diff_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "issued_at": { "type": "integer", "description": "unix seconds" },
+        "expires_at": { "type": "integer", "description": "unix seconds, at most issued_at + 120" },
+        "counter": { "type": "integer", "minimum": 1, "description": "strictly increasing per key; replays are refused" }
+      }
+    },
+    "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$", "description": "base64url Ed25519 signature, no padding" },
+    "key_id": { "type": "string", "pattern": "^[0-9a-f]{16}$", "description": "first 16 hex of sha256(raw public key)" }
+  }
+}

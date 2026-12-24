@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "doc_sha256": "6019a76e9ed458981d49da337d7de2d9cc3f76341c8776929bb8d115e763c037",
+  "kind": "bill",
+  "payee_name": "Polar Health Insurance",
+  "account": "992000341-5561980312",
+  "amount_minor": 41280,
+  "currency": "USD",
+  "reference": "P-01-2027",
+  "due_date": "2026-12-31",
+  "qr_matches_print": true,
+  "warnings": []
+}

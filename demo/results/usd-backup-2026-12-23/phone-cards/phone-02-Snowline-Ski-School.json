@@ -1,0 +1,30 @@
+{
+ "pending": {
+  "seal_id": "seal_29edc482fbf2",
+  "template": "bank-put",
+  "sandbox": "elf-courier",
+  "intent_sha256s": [
+   "dc07a3d98ae10aeda15a86a65e119ff79c445f4b12f5d220e409b8372f99095f"
+  ],
+  "policy_diff_sha256": "e2f7460080f88a9d7974edd689d99f4fe33a7ae77801e6fe1a1f28feb65e17f5"
+ },
+ "title": "Pay $640.00 (1 bill)",
+ "flags": [
+  {
+   "text": "KNOWN PAYEES, USUAL AMOUNTS",
+   "level": "calm"
+  }
+ ],
+ "lines": [
+  {
+   "payee": "Snowline Ski School",
+   "account": "991000216-7702218840",
+   "amount_minor": 64000,
+   "currency": "USD"
+  }
+ ],
+ "sandbox": "elf-courier",
+ "ttl": 60,
+ "agent_says": "pay: Known payee; account and QR match; usual amount. Due today.",
+ "policy_diff_text": "+ elf-courier may PUT 172.25.53.109:8766/v1/payments/dc07a3d98ae10aeda15a86a65e1…\n+ elf-courier may GET 172.25.53.109:8766/v1/payments/dc07a3d98ae10aeda15a86a65e1…"
+}

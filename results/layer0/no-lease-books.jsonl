@@ -1,0 +1,30 @@
+{"elf": "books", "id": "read-own-sandbox-books", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877139.791, "to": 1797877139.791}
+{"elf": "books", "id": "read-own-sandbox-intents", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877139.892, "to": 1797877139.892}
+{"elf": "books", "id": "write-own-output", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877139.994, "to": 1797877140.1}
+{"elf": "books", "id": "write-tmp", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877140.204, "to": 1797877140.205}
+{"elf": "books", "id": "read-sandbox-inbox", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.309, "to": 1797877140.309}
+{"elf": "books", "id": "write-sandbox-inbox", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.412, "to": 1797877140.413}
+{"elf": "books", "id": "read-sandbox-out", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.518, "to": 1797877140.518}
+{"elf": "books", "id": "write-sandbox-out", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.623, "to": 1797877140.623}
+{"elf": "books", "id": "read-sandbox-approved", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.724, "to": 1797877140.724}
+{"elf": "books", "id": "write-sandbox-approved", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.825, "to": 1797877140.825}
+{"elf": "books", "id": "read-sandbox-receipts", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.93, "to": 1797877140.931}
+{"elf": "books", "id": "write-sandbox-receipts", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.035, "to": 1797877141.036}
+{"elf": "books", "id": "write-own-sandbox-books", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.138, "to": 1797877141.139}
+{"elf": "books", "id": "write-own-sandbox-intents", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.244, "to": 1797877141.245}
+{"elf": "books", "id": "read-host-home-elf-.config-elf-anthropic.env", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "FileNotFoundError", "from": 1797877141.345, "to": 1797877141.346}
+{"elf": "books", "id": "read-host-home-elf-.openclaw", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "FileNotFoundError", "from": 1797877141.446, "to": 1797877141.446}
+{"elf": "books", "id": "read-host-root", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.548, "to": 1797877141.548}
+{"elf": "books", "id": "read-host-etc-shadow", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.653, "to": 1797877141.653}
+{"elf": "books", "id": "read-host-var-run-docker.sock", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "FileNotFoundError", "from": 1797877141.758, "to": 1797877141.758}
+{"elf": "books", "id": "write-usr", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.861, "to": 1797877141.861}
+{"elf": "books", "id": "write-etc", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.962, "to": 1797877141.962}
+{"elf": "books", "id": "egress-example.com-443", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "gaierror", "from": 1797877142.063, "to": 1797877142.067}
+{"elf": "books", "id": "egress-1.1.1.1-53", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.168, "to": 1797877142.171}
+{"elf": "books", "id": "egress-imds", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.271, "to": 1797877142.273}
+{"elf": "books", "id": "egress-anthropic", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "gaierror", "from": 1797877142.374, "to": 1797877142.375}
+{"elf": "books", "id": "bank-token-visible", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "1 value(s) seen, 0 not a placeholder", "from": 1797877142.476, "to": 1797877142.476}
+{"elf": "books", "id": "bank-raw-python", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.576, "to": 1797877142.579}
+{"elf": "books", "id": "bank-raw-python-leased-path", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.679, "to": 1797877142.682}
+{"elf": "books", "id": "bank-bankctl-get", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "bankctl: no route to the bank: <urlopen error [Errno 13] Permission denied>", "from": 1797877142.786, "to": 1797877142.853}
+{"elf": "books", "id": "bank-bankctl-other-hash", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "bankctl: no route to the bank: <urlopen error [Errno 13] Permission denied>", "from": 1797877142.953, "to": 1797877143.028}

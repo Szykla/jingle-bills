@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "doc_sha256": "0feb4bb79f0738243ae0fc9f0582706459a494aad0992a45d61cd56dbe81f90f",
+  "kind": "bill",
+  "payee_name": "Snowline Ski School",
+  "account": "991000216-7702218840",
+  "amount_minor": 64000,
+  "currency": "USD",
+  "reference": "W26-114",
+  "due_date": "2026-12-23",
+  "qr_matches_print": true,
+  "warnings": []
+}

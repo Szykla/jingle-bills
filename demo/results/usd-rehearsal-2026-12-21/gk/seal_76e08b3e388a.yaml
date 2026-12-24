@@ -1,0 +1,14 @@
+# elf-courier: base policy. Can act outside. No network until a phone-signed lease adds exact PUT/GET paths on the bank for bankctl only; reverted after use.
+# Filesystem walls are fixed when the sandbox is created (Landlock). Only the Gatekeeper changes the
+# network part, and only by adding a templated lease and setting this file back afterwards.
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc/ssl/certs, /etc/profile, /etc/profile.d, /etc/bash.bashrc, /etc/passwd, /etc/group, /etc/nsswitch.conf, /sandbox/approved]
+  read_write: [/tmp, /dev/null, /sandbox/receipts]
+landlock:
+  compatibility: hard_requirement   # fail closed if the kernel has no Landlock
+process:
+  run_as_user: sandbox
+  run_as_group: sandbox
+network_policies: {"seal_76e08b3e388a":{"binaries":[{"path":"/usr/local/bin/bankctl"}],"endpoints":[{"credential_binding":{"provider":"northpole-bank"},"enforcement":"enforce","host":"172.25.53.109","port":8766,"protocol":"rest","rules":[{"allow":{"method":"PUT","path":"/v1/payments/62ea08ca736a8c31b312d813d3c499d94763b3e4f0fc0f971e384395134d2135"}},{"allow":{"method":"GET","path":"/v1/payments/62ea08ca736a8c31b312d813d3c499d94763b3e4f0fc0f971e384395134d2135"}}]}]}}

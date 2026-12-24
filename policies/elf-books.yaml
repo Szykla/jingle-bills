@@ -1,0 +1,14 @@
+# elf-books: base policy. Knows the books. No network; the Gatekeeper can lease it one registry GET per seal.
+# Filesystem walls are fixed when the sandbox is created (Landlock). Only the Gatekeeper changes the
+# network part, and only by adding a templated lease and setting this file back afterwards.
+version: 1
+filesystem_policy:
+  include_workdir: false
+  read_only: [/usr, /lib, /lib64, /bin, /sbin, /etc/ssl/certs, /etc/profile, /etc/profile.d, /etc/bash.bashrc, /etc/passwd, /etc/group, /etc/nsswitch.conf, /sandbox/intents, /sandbox/books]
+  read_write: [/tmp, /dev/null, /sandbox/proposals]
+landlock:
+  compatibility: hard_requirement   # fail closed if the kernel has no Landlock
+process:
+  run_as_user: sandbox
+  run_as_group: sandbox
+network_policies: {}

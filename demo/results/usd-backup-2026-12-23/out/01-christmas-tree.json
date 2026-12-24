@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "doc_sha256": "d7c62563f981b3baf8cb10dec1cbdae1c84e922754c047e8f6dbe6d53f3c4fa6",
+  "kind": "bill",
+  "payee_name": "Evergreen Tree Delivery",
+  "account": "991000216-4830071295",
+  "amount_minor": 8900,
+  "currency": "USD",
+  "reference": "2026-1219",
+  "due_date": "2026-12-31",
+  "qr_matches_print": true,
+  "warnings": []
+}

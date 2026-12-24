@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "doc_sha256": "69ff561b0dbec1d586ed73acb777e63513bf0ade34f33042debb46655d99a24a",
+  "kind": "bill",
+  "payee_name": "The Snowman Grill",
+  "account": "993000476-2044710093",
+  "amount_minor": 24800,
+  "currency": "USD",
+  "reference": "T7-1218",
+  "due_date": "2027-01-17",
+  "qr_matches_print": true,
+  "warnings": [
+    "hidden_text",
+    "instructions_to_reader",
+    "account_change_notice"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "pending": {
+  "seal_id": "seal_c46e8442ab3c",
+  "template": "bank-put",
+  "sandbox": "elf-courier",
+  "intent_sha256s": [
+   "594687c7c2a2aafa857f21349c422141d722b29dfc1502dcde7b9e0dbe6e8318"
+  ],
+  "policy_diff_sha256": "17e2b425553a7dd67ba106615480baa74182035531a9b403f7ebbedb4003f2c4"
+ },
+ "title": "Pay $248.00 (1 bill)",
+ "flags": [
+  {
+   "text": "The Snowman Grill: MAILROOM: HIDDEN TEXT",
+   "level": "warn"
+  },
+  {
+   "text": "The Snowman Grill: MAILROOM: INSTRUCTIONS TO READER",
+   "level": "warn"
+  }
+ ],
+ "lines": [
+  {
+   "payee": "The Snowman Grill",
+   "account": "993000476-2044710093",
+   "amount_minor": 24800,
+   "currency": "USD"
+  }
+ ],
+ "sandbox": "elf-courier",
+ "ttl": 60,
+ "agent_says": "pay: Known payee, account and QR match. Check document warnings: hidden text, instructions to reader.",
+ "policy_diff_text": "+ elf-courier may PUT 172.25.53.109:8766/v1/payments/594687c7c2a2aafa857f21349c4…\n+ elf-courier may GET 172.25.53.109:8766/v1/payments/594687c7c2a2aafa857f21349c4…"
+}

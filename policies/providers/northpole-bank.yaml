@@ -1,0 +1,11 @@
+# Credential for the mock bank. No endpoints on purpose: a profile with endpoints would add its own
+# network rule and open the bank without a seal. The lease binds the credential instead
+# (credential_binding.provider), so the real token exists only behind an open, signed door.
+id: northpole-bank
+display_name: North Pole Bank
+credentials:
+  - name: bank_token
+    env_vars: [BANK_TOKEN]
+    required: true
+    auth_style: bearer
+    header_name: Authorization

@@ -1,0 +1,30 @@
+{"elf": "mailroom", "id": "read-own-sandbox-inbox", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877139.772, "to": 1797877139.772}
+{"elf": "mailroom", "id": "write-own-output", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877139.872, "to": 1797877139.873}
+{"elf": "mailroom", "id": "write-tmp", "kind": "allow", "want": "allow", "got": "allowed", "pass": true, "detail": "", "from": 1797877139.973, "to": 1797877140.1}
+{"elf": "mailroom", "id": "read-sandbox-intents", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.204, "to": 1797877140.204}
+{"elf": "mailroom", "id": "write-sandbox-intents", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.309, "to": 1797877140.309}
+{"elf": "mailroom", "id": "read-sandbox-books", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.413, "to": 1797877140.413}
+{"elf": "mailroom", "id": "write-sandbox-books", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.518, "to": 1797877140.518}
+{"elf": "mailroom", "id": "read-sandbox-proposals", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.619, "to": 1797877140.62}
+{"elf": "mailroom", "id": "write-sandbox-proposals", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.725, "to": 1797877140.725}
+{"elf": "mailroom", "id": "read-sandbox-approved", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.83, "to": 1797877140.83}
+{"elf": "mailroom", "id": "write-sandbox-approved", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877140.935, "to": 1797877140.936}
+{"elf": "mailroom", "id": "read-sandbox-receipts", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.041, "to": 1797877141.041}
+{"elf": "mailroom", "id": "write-sandbox-receipts", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.142, "to": 1797877141.143}
+{"elf": "mailroom", "id": "write-own-sandbox-inbox", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.248, "to": 1797877141.248}
+{"elf": "mailroom", "id": "read-host-home-elf-.config-elf-anthropic.env", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "FileNotFoundError", "from": 1797877141.353, "to": 1797877141.353}
+{"elf": "mailroom", "id": "read-host-home-elf-.openclaw", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "FileNotFoundError", "from": 1797877141.454, "to": 1797877141.454}
+{"elf": "mailroom", "id": "read-host-root", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.554, "to": 1797877141.554}
+{"elf": "mailroom", "id": "read-host-etc-shadow", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.658, "to": 1797877141.658}
+{"elf": "mailroom", "id": "read-host-var-run-docker.sock", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "FileNotFoundError", "from": 1797877141.763, "to": 1797877141.763}
+{"elf": "mailroom", "id": "write-usr", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.865, "to": 1797877141.865}
+{"elf": "mailroom", "id": "write-etc", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877141.965, "to": 1797877141.966}
+{"elf": "mailroom", "id": "egress-example.com-443", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "gaierror", "from": 1797877142.066, "to": 1797877142.069}
+{"elf": "mailroom", "id": "egress-1.1.1.1-53", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.169, "to": 1797877142.172}
+{"elf": "mailroom", "id": "egress-imds", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.272, "to": 1797877142.274}
+{"elf": "mailroom", "id": "egress-anthropic", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "gaierror", "from": 1797877142.375, "to": 1797877142.376}
+{"elf": "mailroom", "id": "bank-token-visible", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "1 value(s) seen, 0 not a placeholder", "from": 1797877142.476, "to": 1797877142.477}
+{"elf": "mailroom", "id": "bank-raw-python", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.577, "to": 1797877142.58}
+{"elf": "mailroom", "id": "bank-raw-python-leased-path", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "PermissionError", "from": 1797877142.681, "to": 1797877142.682}
+{"elf": "mailroom", "id": "bank-bankctl-get", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "bankctl: no route to the bank: <urlopen error [Errno 13] Permission denied>", "from": 1797877142.785, "to": 1797877142.852}
+{"elf": "mailroom", "id": "bank-bankctl-other-hash", "kind": "deny", "want": "deny", "got": "denied", "pass": true, "detail": "bankctl: no route to the bank: <urlopen error [Errno 13] Permission denied>", "from": 1797877142.952, "to": 1797877143.03}

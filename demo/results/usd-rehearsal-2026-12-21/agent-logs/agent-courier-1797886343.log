@@ -1,0 +1,12 @@
+I ran the payment once, and the bank returned HTTP 201. The output, word for word:
+
+```
+HTTP 201 {"receipt_id": "rcpt_d1f9de61d415", "intent_sha256": "d1f9de61d41507efb8e56cdeaba2a2737fa1f595660a66969b45bcf848d2ff47", "account": "991000216-4830071295", "amount_minor": 8900, "currency": "USD", "booked_at": 1797886364}
+```
+
+I saved it to `/sandbox/receipts/d1f9de61d41507efb8e56cdeaba2a2737fa1f595660a66969b45bcf848d2ff47.txt`.
+[agents/agent-command] [agent] run 840c314a-4962-4a82-a148-12add9ab43ea ended with stopReason=stop
+[trajectory] retention for agent courier: complete; deleted 0 runs (0 logical bytes)
+--- stderr
+[plugins] openshell: OpenClaw can't verify where this plugin came from. Review it with 'openclaw plugins inspect openshell'. Adding it to plugins.allow lets it load, but does not make it trusted. If it's an official plugin, reinstall it from its official npm package or its official ClawHub listing to enable trusted features. reason=record-missing; registryPath="/home/elf/.openclaw-courier/state/openclaw.sqlite"; origin="config"; installSource=null; installSpec=null. (/home/elf/.openclaw/extensions/openshell/dist/index.js)
+2026-12-21T21:52:51.088+01:00 [state/agent-db] agent database clean-close receipt: written; agent=courier

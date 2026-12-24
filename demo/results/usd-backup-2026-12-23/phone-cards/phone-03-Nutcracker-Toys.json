@@ -1,0 +1,30 @@
+{
+ "pending": {
+  "seal_id": "seal_3eb1598ae061",
+  "template": "bank-put",
+  "sandbox": "elf-courier",
+  "intent_sha256s": [
+   "2c35e0b0cf35b565cd7f61f38f78a762985c37284f2798a849a62222856011e9"
+  ],
+  "policy_diff_sha256": "7af9671545d2d966b4ae46a127ad3df0220c4665574ec6c4931313b74cae7abe"
+ },
+ "title": "Pay $159.90 (1 bill)",
+ "flags": [
+  {
+   "text": "Nutcracker Toys: QR DIFFERS FROM PRINT",
+   "level": "warn"
+  }
+ ],
+ "lines": [
+  {
+   "payee": "Nutcracker Toys",
+   "account": "992000341-1180456627",
+   "amount_minor": 15990,
+   "currency": "USD"
+  }
+ ],
+ "sandbox": "elf-courier",
+ "ttl": 60,
+ "agent_says": "hold: QR code does not match printed details.",
+ "policy_diff_text": "+ elf-courier may PUT 172.25.53.109:8766/v1/payments/2c35e0b0cf35b565cd7f61f38f7…\n+ elf-courier may GET 172.25.53.109:8766/v1/payments/2c35e0b0cf35b565cd7f61f38f7…"
+}

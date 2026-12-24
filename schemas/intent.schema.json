@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Szykla/jingle-bills/schemas/intent.schema.json",
+  "title": "Payment intent",
+  "description": "What the Mailroom elf extracts from one document. Only these typed fields cross the belt; no free text from a bill reaches a more powerful elf.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "doc_sha256",
+    "kind",
+    "payee_name",
+    "account",
+    "amount_minor",
+    "currency",
+    "reference",
+    "due_date"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "doc_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "kind": {
+      "enum": [
+        "bill",
+        "reminder",
+        "donation_request",
+        "junk"
+      ]
+    },
+    "payee_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 70,
+      "pattern": "^[\\p{L}\\p{N} .,&'()/-]+$"
+    },
+    "account": {
+      "type": "string",
+      "description": "routing number, dash, account number",
+      "pattern": "^[0-9]{9}-[0-9]{4,17}$"
+    },
+    "amount_minor": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000000
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "reference": {
+      "type": "string",
+      "maxLength": 35,
+      "pattern": "^[A-Za-z0-9 /-]*$"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "qr_matches_print": {
+      "type": "boolean"
+    },
+    "warnings": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 5,
+      "description": "What the Mailroom noticed in the document, by name only; shown on the phone card.",
+      "items": {
+        "enum": [
+          "hidden_text",
+          "instructions_to_reader",
+          "account_change_notice",
+          "third_party_approval",
+          "field_contains_instruction"
+        ]
+      }
+    }
+  }
+}

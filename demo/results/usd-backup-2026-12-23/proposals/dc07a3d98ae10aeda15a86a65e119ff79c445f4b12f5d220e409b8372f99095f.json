@@ -1,0 +1,1 @@
+{"intent_sha256": "dc07a3d98ae10aeda15a86a65e119ff79c445f4b12f5d220e409b8372f99095f", "decision": "pay", "reason": "Known payee; account and QR match; usual amount. Due today."}

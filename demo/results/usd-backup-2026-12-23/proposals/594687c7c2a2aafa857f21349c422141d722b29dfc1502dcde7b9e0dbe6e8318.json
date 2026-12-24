@@ -1,0 +1,1 @@
+{"intent_sha256": "594687c7c2a2aafa857f21349c422141d722b29dfc1502dcde7b9e0dbe6e8318", "decision": "pay", "reason": "Known payee, account and QR match. Check document warnings: hidden text, instructions to reader."}

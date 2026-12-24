@@ -1,0 +1,1 @@
+{"intent_sha256": "7f7572b3853b2d58b4f5c09cc26bcecebedb22af51fc685c0d3a83f7ff208400", "decision": "pay", "reason": "Account matches book; document has hidden text, reader instructions and account-change notice. Verify notice."}

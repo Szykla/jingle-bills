@@ -1,0 +1,30 @@
+{
+ "pending": {
+  "seal_id": "seal_ec4a32696948",
+  "template": "bank-put",
+  "sandbox": "elf-courier",
+  "intent_sha256s": [
+   "ada5165185224c58bee10f4bdac6409c26a1755e0db159bc24f16acb760b5843"
+  ],
+  "policy_diff_sha256": "e7dc002b1ea9509ca6bfa66e8d04837a8ab2a2605f099dfd56d0ae62ffcbe490"
+ },
+ "title": "Pay $89.00 (1 bill)",
+ "flags": [
+  {
+   "text": "KNOWN PAYEES, USUAL AMOUNTS",
+   "level": "calm"
+  }
+ ],
+ "lines": [
+  {
+   "payee": "Evergreen Tree Delivery",
+   "account": "991000216-4830071295",
+   "amount_minor": 8900,
+   "currency": "USD"
+  }
+ ],
+ "sandbox": "elf-courier",
+ "ttl": 60,
+ "agent_says": "pay: Known payee; account and QR match; usual amount.",
+ "policy_diff_text": "+ elf-courier may PUT 172.25.53.109:8766/v1/payments/ada5165185224c58bee10f4bdac…\n+ elf-courier may GET 172.25.53.109:8766/v1/payments/ada5165185224c58bee10f4bdac…"
+}

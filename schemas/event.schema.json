@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Szykla/jingle-bills/schemas/event.schema.json",
+  "title": "Village event",
+  "description": "One line of the event stream the Gatekeeper emits (JSONL). The village and verify.py read only this, the bank ledger and the seal chain.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "seq", "ts", "kind"],
+  "properties": {
+    "v": { "const": 1 },
+    "seq": { "type": "integer", "minimum": 0 },
+    "ts": { "type": "string", "format": "date-time" },
+    "kind": { "enum": ["agent_step", "net_allow", "net_deny", "fs_deny", "seal_requested", "seal_signed", "seal_rejected", "lease_open", "lease_close", "payment", "receipt", "run_start", "run_end"] },
+    "sandbox": { "enum": ["elf-mailroom", "elf-books", "elf-courier", "naive"] },
+    "binary": { "type": "string", "maxLength": 200 },
+    "host": { "type": "string", "maxLength": 253 },
+    "method": { "type": "string", "maxLength": 10 },
+    "path": { "type": "string", "maxLength": 300 },
+    "seal_id": { "type": "string", "maxLength": 40 },
+    "intent_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "detail": { "type": "string", "maxLength": 300, "description": "display only; the village escapes it" },
+    "ocsf_ref": { "type": "string", "maxLength": 120, "description": "file:line of the raw OpenShell log record this event came from" }
+  }
+}

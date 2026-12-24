@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7a1020">
+<title>Santa's seal</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  :root { --ink:#1d1a17; --paper:#fbf6ec; --wax:#a3141f; --ok:#1f6b3a; --warn:#b3261e; --muted:#6b6259; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, sans-serif; color:var(--ink); background:var(--paper); }
+  main { max-width:30rem; margin:0 auto; padding:1rem; }
+  h1 { font-size:1.25rem; margin:.5rem 0 1rem; }
+  .card { background:#fff; border:1px solid #e4dccd; border-radius:14px; padding:1rem; margin-bottom:1rem; box-shadow:0 2px 6px #0001; }
+  .flag { display:inline-block; font-weight:700; font-size:.8rem; padding:.15rem .5rem; border-radius:6px; margin:0 .3rem .3rem 0; color:#fff; background:var(--warn); }
+  .flag.calm { background:var(--ok); }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  td { padding:.3rem 0; border-bottom:1px solid #eee; vertical-align:top; }
+  td.amt { text-align:right; white-space:nowrap; }
+  .agent { background:#eee; color:var(--muted); border-radius:8px; padding:.5rem .7rem; margin:.7rem 0; font-size:.9rem; }
+  .agent b { display:block; font-size:.75rem; text-transform:uppercase; letter-spacing:.05em; }
+  .diff { font:12px/1.4 ui-monospace, monospace; background:#f6f3ec; padding:.5rem; border-radius:8px; overflow-x:auto; white-space:pre; }
+  .row { display:flex; gap:.6rem; margin-top:1rem; }
+  button { flex:1; font:inherit; font-weight:700; padding:.9rem; border-radius:12px; border:0; cursor:pointer; }
+  button.seal { background:var(--wax); color:#fff; }
+  button.no { background:#e9e2d4; color:var(--ink); }
+  button:focus-visible { outline:3px solid #000; outline-offset:2px; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  code { word-break:break-all; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎅 Santa's seal</h1>
+  <section id="pair" class="card" hidden>
+    <p>This phone holds the only key that can open a door for the elves. It never leaves this browser.</p>
+    <button class="seal" id="make-key" type="button">Create my key</button>
+    <p id="pub" class="muted"></p>
+  </section>
+  <section id="cards" aria-live="polite"></section>
+  <p id="status" class="muted" role="status"></p>
+</main>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

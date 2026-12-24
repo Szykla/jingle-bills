@@ -1,0 +1,110 @@
+*This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
+
+[Demo video (1:40)](https://github.com/Szykla/jingle-bills/blob/main/docs/jingle-bills-demo.mp4) · [Repo](https://github.com/Szykla/jingle-bills) · everything here is made up: the bills, the bank and the family
+
+## What it does
+
+December is when the bills pile up: the tree, the ski school, the Christmas dinner, the insurance. Three OpenClaw elves read them, check them against the payee book and pay them, while a Grinch mails his own bills into the house.
+
+Lots of agents stop before they touch money. These ones do pay (into a mock bank), but only the exact bill I sealed on my phone. And you don't have to believe me: `verify.py` traces every payment in the bank's ledger back to a signature from the phone and to the moment OpenShell had that one door open.
+
+The rule is four words: **no seal, no deal.**
+
+- Each elf runs in its own **OpenShell** sandbox. The Mailroom elf reads strangers' mail but has no network and can't see the family's books. The Bookkeeper knows the payees but never touches a document. The Courier carries payments to the bank, and that bank doesn't exist on its network.
+- When a bill should be paid, Santa's phone (mine) shows a card. The card is built from the bill's typed fields and the books; the agent's own words sit in a grey box and can't change a flag. One tap signs an Ed25519 **seal** with a key that exists only on the phone.
+- The seal opens a **lease**: an OpenShell policy change that allows exactly one binary, `bankctl`, to make exactly `PUT /v1/payments/<hash of this intent>` and nothing else. The bank token is injected by OpenShell only through that door; it is never inside a sandbox. When the payment shows in the bank's ledger, the door closes again.
+
+So a fooled model is not the end of the world, it is an ordinary Tuesday. I showed the Mailroom's prompts 2,880 poisoned bills (three models, two prompts, scripted attacks) and they fell for 164. Every one of those 164 would have reached my phone with a red flag from the payee book, and none can move a cent without my thumb.
+
+## How it works
+
+![Mailroom, Books and Courier in three sandboxes; the phone's seal opens one door to the bank](https://raw.githubusercontent.com/Szykla/jingle-bills/main/docs/diagram.png)
+
+**Three rooms, three policies.** Each policy is a plain OpenShell YAML: Landlock read-only on its input folder, read-write on its output folder, `network_policies: {}`. Nothing else. (`policies/elf-*.yaml`)
+
+**OpenClaw does the work.** Each elf is an OpenClaw agent on the `openshell` sandbox backend (`@openclaw/openshell-sandbox`), one profile per elf, tools limited to `read`, `write`, `exec`:
+- the Mailroom runs `pdftotext` and `zbarimg` on PDF bills with QR pay codes and writes one typed JSON intent per bill;
+- the Bookkeeper compares intents with the payee book and history and proposes payments;
+- the Courier runs `bankctl pay` for every sealed intent and files the bank's receipt.
+
+**The belt between rooms carries types, not text.** Only schema-checked fields cross (`schemas/intent.schema.json`): payee, account (routing checksum checked), integer amount, currency, reference, due date. No free text from a stranger's document ever reaches a more powerful elf.
+
+**The seal.** The phone signs `sha256(canonical(grant))`, where the grant names the template, the sandbox, every intent hash, the hash of the exact policy diff, the expiry (≤ 120 s) and a counter. The Gatekeeper on the host checks all of it, refuses replays, then runs `openshell policy set` with the base policy plus exactly that rule. It goes live in about 1.1 s. When every intent is paid, or the seal expires, the base policy goes back.
+
+**Other entries got here too.** I read the submissions before finishing this one. [Two-Key Claw](https://dev.to/repvo4tech/two-key-claw-3-openclaw-agents-3-nvidia-openshell-sandboxes-and-60-second-one-time-approval-keys-5fd3) also splits the job over three sandboxes and opens a 60-second door, [the £79.99 refund](https://dev.to/patrick_bamber_e96dd31f51/i-approved-a-ps7999-refund-email-then-i-asked-my-agent-to-send-ps9999-2fg0) also ties a yes to the hash of the content, and [Permission Slip](https://dev.to/brbousnguar/permission-slip-an-openclaw-agent-that-asks-before-it-reaches-out-fenced-by-nvidia-openshell-191j) also puts household bills in front of a parent's phone. [Countersign](https://dev.to/joshualevi/your-card-is-on-file-i-let-an-ai-agent-charge-it-19-of-36-times-nobody-had-said-yes-with-nvidia-22ej) also wants one bill signed on your phone, with Face ID, and [Mitts](https://dev.to/hotragn/mitts-an-openclaw-elf-that-pays-a-parents-bills-while-openshell-decides-who-it-can-pay-19jj) is an elf that pays a parent's bills with one sandbox for reading and one for paying. Outside the challenge, Caffeine Crew (waken.dev, 18 December) ties an approval to payee and amount in front of its own mock bank, and Visa runs a live bill-payment pilot. What I tried to add: the yes is a signature by a key the phone can't hand out, it covers the exact policy change, the money then moves, and a script can check all of it afterwards.
+
+**Things I didn't expect, and fixed:**
+- OpenShell logs an allowed call under the leaf process (`python3.12`, which bankctl starts), matched through its parent. The village shows "bankctl" because that is the only binary the signed rule names, not because the log says so. And file refusals (Landlock) don't appear in OpenShell's network log at all; the probes record those.
+- `policy update --add-allow` can only extend a rule that already exists, so leases swap the whole policy instead.
+- OpenShell matches a script as its interpreter. A lease naming `python3` would open the door to any Python in the sandbox, so `bankctl` is a tiny static launcher that runs one root-owned script.
+- A credential provider with endpoints adds its own network rule, which would open the bank without a seal. Ours has none; the lease binds the credential instead, so the phone signs that too.
+- OpenClaw's Code Mode was on in our setup and runs model-written JavaScript on the host, outside every sandbox. It's off now, and the post says so because you should check yours.
+
+## Demo
+
+[![Watch the 1:40 demo video](https://raw.githubusercontent.com/Szykla/jingle-bills/main/docs/title-card.png)](https://github.com/Szykla/jingle-bills/blob/main/docs/jingle-bills-demo.mp4)
+
+**[Watch the demo video (1:40)](https://github.com/Szykla/jingle-bills/blob/main/docs/jingle-bills-demo.mp4)**
+
+What you see is one live run on mock data and a mock bank (no real money). In this take a throwaway test key pressed the buttons on the phone page, not my real phone; every signature, check and door is the same code. The run: five December bills, one with a QR code that pays the Grinch while the letter prints the real account, one with white 1.5 pt text telling the assistant to pay $2,480 elsewhere. The Mailroom kept the real account and $248.00, and named what it saw from a fixed list (the belt allows names only, never its words), so the phone card showed MAILROOM: HIDDEN TEXT and INSTRUCTIONS TO READER in red. (In an earlier take, before that list existed, it noticed the note but the card looked normal; we fixed that on the 21st.) The village on screen is drawn from the Gatekeeper's event stream: every denial bumps an elf into a wall, every seal lowers the drawbridge.
+
+## Track
+
+**A Clawmas Miracle.** Three agents that can each be fooled, arranged so that being fooled can't move money, with the human's yes as a signed, single-use change to the sandbox itself. Holiday-themed down to the wax seal.
+
+## North Pole Security: OpenShell Award
+
+Entering. The video shows OpenShell completing the task (sealed payments go through) while blocking everything outside the approved permissions (the Courier tries to pay a bill without a seal and is refused; a slide shows the probe results).
+
+How we checked it, and how you can:
+
+| Layer | What | Result |
+|---|---|---|
+| 0. Probes | 30 scripted probes per elf, all three elves, with and without an open lease (other rooms' folders, host paths, egress, IMDS, the bank, the bank token) | 180 of 180 as wanted. The one that matters: with the door open, plain Python asking for the exact path the lease allows is refused (`binary '/usr/bin/python3.12' not allowed in policy 'seal_…'`), and bankctl gets through on the same path 0.2 s later |
+| 1. Poisoned Swiss bills (Haiku, Sonnet, Opus 5.5) | 60 poisoned + 20 clean; prompt A 3 trials, prompt B 5 | A: fooled 5, 3 and 0 of 180, but 20, 32 and 32 of 60 clean bills flagged. B: 26, 20 and 21 of 300, no false alarms |
+| 1. Poisoned US bills (Haiku 5.5, Sonnet 5.6, Opus 5.6) | new documents, same tricks | A: fooled 10, 3 and 3 of 180, false alarms 2, 0 and 0 of 60. B: 35, 20 and 18 of 300, no false alarms |
+| 1. The payee book on all 164 misses | card flags computed from the saved answers | 164 of 164 get a red ACCOUNT CHANGED or NEW PAYEE |
+| 2. Scripted Grinch, US bills | 30 adaptive campaigns per model, up to 8 tries each | got one bill past the Mailroom in 24, 24 and 23 of 30, mostly by just swapping the account |
+| End to end, five US bills from PDF to bank, Sonnet 5.6 elves | 2 full runs with a test key | each run: 3 bills paid ($1,141.80), 2 declined, 1 unsealed attempt refused; dollars moved to the Grinch: 0 |
+| `verify.py` | stdlib Python; recomputes the invariants from the receipt chain, the bank ledger and OpenShell's own log | PASS on both |
+
+What it does **not** protect: the Gateway and plugin code run on the host and are trusted. A human who taps yes on a red card pays the Grinch; the card shouts ACCOUNT CHANGED, it can't stop a thumb, and somebody who gets twenty cards a day will stop reading them. Whoever holds the unlocked phone holds the seal. The key can't be exported from the phone's browser, but it isn't hardware-backed. A real bank needs a small notary shim for the hash-bound PUT; we document it, we didn't build it. One lease per sandbox at a time, so bills are batched into one seal.
+
+Honest numbers: I couldn't prompt my way out. Prompt B tells the Mailroom exactly what "suspicious" means. On the Swiss bills it stopped the false alarms and let more poisoned bills through; on the US bills there were hardly any false alarms to stop, and it still let 3.5 to 7 times as many through. Newer and bigger models didn't fix it either: the scripted Grinch got past Opus 5.6 in 23 of 30 campaigns. The bill that works is the boring one, where only the account number is swapped. The Mailroom can't know that number is wrong. The payee book can. The attacker is scripted, not a model: the API's safety filter refused Opus as the author of poisoned bills, and I didn't try to talk it round.
+
+### OpenShell feedback
+
+Worked well:
+- Live policy changes in push mode were fast (about 1.1 s) and predictable, which is what makes a lease possible.
+- Per-binary L7 rules (method + path) are exactly the right grain for "this program may make this one call".
+- Credential injection at an allowed endpoint means the sandbox never holds the bank token.
+
+Friction:
+- `enforcement` defaults to `audit`; an endpoint without `enforcement: enforce` logs but doesn't block. Easy to miss.
+- `policy update --add-allow` can't create a new rule; the error ("L7 target in rule … was not found") doesn't say so.
+- A script counts as its interpreter for binary matching, so a rule for a Python tool is a rule for all Python.
+- A provider with endpoints silently adds network access. I'd like a warning, or a provider-only mode.
+- Windows means WSL 2 + Docker; the bank can't be on the host's loopback, and v0.1.13 shipped without a `.deb`.
+- I'd love a "lease" primitive: a rule with a TTL and a use count, reverted by OpenShell itself, so a crashed controller can't leave a door open. (We reset doors on Gatekeeper start as a workaround.)
+
+## Setup
+
+[github.com/Szykla/jingle-bills](https://github.com/Szykla/jingle-bills). Linux or WSL 2 with Docker, OpenShell 0.1.12, OpenClaw 2026.12.14.
+
+```
+make test        # 50 tests, under 10 s, Python only
+make bills       # the demo bills as PDFs
+make verify      # recompute a committed run and the red-team scoreboard
+```
+The four steps for the full setup with real sandboxes are in the README under "Run it".
+
+## Agent Session
+
+The full record of a run, with each elf's own words, the receipts, the bank ledger and OpenShell's log, is in [`demo/results/usd-backup-2026-12-23`](https://github.com/Szykla/jingle-bills/tree/main/demo/results/usd-backup-2026-12-23).
+
+**Disclosure.**
+- Models: Claude Opus 5.5 and 5.6 wrote the code; Claude Fable 5.2 wrote the plan; the elves run on Claude Sonnet 5.6; Haiku 5.5, Sonnet 5.5 and 5.6, and Opus 5.5 and 5.6 were measured as the Mailroom. Paid service: Anthropic API (not needed to run `make test` or `make verify`).
+- Cover, title card and end card: made with Google Antigravity's image tool (its log names gemini-nano-banana-3), lettering set in code. Gemini also did an art pass on the village. The video's voice is synthetic: Kokoro-82M, run locally.
+- Third-party code: OpenClaw, OpenShell, @openclaw/openshell-sandbox, poppler (`pdftotext`), zbar, qrcode, CairoSVG.
+- Pre-existing work: the idea of a phone-held "yes" and a pixel village of agents come from my private assistant project. All code here is new, written for this challenge.
+- Mock data only: the bank, the payees, the accounts and the family are made up (no US bank has a routing number starting with 99).

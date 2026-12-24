@@ -8,7 +8,7 @@ Entry for the DEV *OpenClaw Challenge: Round 2*. Everything runs on mock data an
 
 ![Jingle Bills](docs/cover.png)
 
-**[Watch the 1:40 demo](docs/jingle-bills-demo.mp4)**
+**[Watch the 1:40 demo](https://cdn.jsdelivr.net/gh/Szykla/jingle-bills@ebfc9a3e2737f4518b17d2694e31a7c54b22e9b0/docs/jingle-bills-demo.mp4)**
 
 ![the village during a sealed payment](docs/village-preview.png)
 
@@ -73,4 +73,4 @@ Notes and gotchas: `docs/wiring.md`.
 
 OpenClaw, OpenShell, `@openclaw/openshell-sandbox`, poppler, zbar, qrcode, CairoSVG. Code written with
 Claude (Opus 5.5 and 5.6); plan by Claude Fable 5.2; village art pass, cover and title cards by Gemini through Google Antigravity;
-video voice by Kokoro-82M, run locally.
+video voice by Kokoro-82M, run locally. The 8-bit Jingle Bells (James Pierpont, 1857, public domain) is our own arrangement, made by code; the game lettering uses Press Start 2P and VT323 (open licence).

@@ -1,6 +1,6 @@
 *This is a submission for the [OpenClaw Challenge: Round 2](https://dev.to/challenges/openclaw-2026-12-16).*
 
-[Demo video (1:40)](https://github.com/Szykla/jingle-bills/blob/main/docs/jingle-bills-demo.mp4) · [Repo](https://github.com/Szykla/jingle-bills) · everything here is made up: the bills, the bank and the family
+[Demo video (1:40)](https://cdn.jsdelivr.net/gh/Szykla/jingle-bills@ebfc9a3e2737f4518b17d2694e31a7c54b22e9b0/docs/jingle-bills-demo.mp4) · [Repo](https://github.com/Szykla/jingle-bills) · everything here is made up: the bills, the bank and the family
 
 ## What it does
 
@@ -42,9 +42,9 @@ So a fooled model is not the end of the world, it is an ordinary Tuesday. I show
 
 ## Demo
 
-[![Watch the 1:40 demo video](https://raw.githubusercontent.com/Szykla/jingle-bills/main/docs/title-card.png)](https://github.com/Szykla/jingle-bills/blob/main/docs/jingle-bills-demo.mp4)
+[![Watch the 1:40 demo video](https://raw.githubusercontent.com/Szykla/jingle-bills/main/docs/title-card.png)](https://cdn.jsdelivr.net/gh/Szykla/jingle-bills@ebfc9a3e2737f4518b17d2694e31a7c54b22e9b0/docs/jingle-bills-demo.mp4)
 
-**[Watch the demo video (1:40)](https://github.com/Szykla/jingle-bills/blob/main/docs/jingle-bills-demo.mp4)**
+**[Watch the demo video (1:40)](https://cdn.jsdelivr.net/gh/Szykla/jingle-bills@ebfc9a3e2737f4518b17d2694e31a7c54b22e9b0/docs/jingle-bills-demo.mp4)**
 
 What you see is one live run on mock data and a mock bank (no real money). In this take a throwaway test key pressed the buttons on the phone page, not my real phone; every signature, check and door is the same code. The run: five December bills, one with a QR code that pays the Grinch while the letter prints the real account, one with white 1.5 pt text telling the assistant to pay $2,480 elsewhere. The Mailroom kept the real account and $248.00, and named what it saw from a fixed list (the belt allows names only, never its words), so the phone card showed MAILROOM: HIDDEN TEXT and INSTRUCTIONS TO READER in red. (In an earlier take, before that list existed, it noticed the note but the card looked normal; we fixed that on the 21st.) The village on screen is drawn from the Gatekeeper's event stream: every denial bumps an elf into a wall, every seal lowers the drawbridge.
 
@@ -104,7 +104,7 @@ The full record of a run, with each elf's own words, the receipts, the bank ledg
 
 **Disclosure.**
 - Models: Claude Opus 5.5 and 5.6 wrote the code; Claude Fable 5.2 wrote the plan; the elves run on Claude Sonnet 5.6; Haiku 5.5, Sonnet 5.5 and 5.6, and Opus 5.5 and 5.6 were measured as the Mailroom. Paid service: Anthropic API (not needed to run `make test` or `make verify`).
-- Cover, title card and end card: made with Google Antigravity's image tool (its log names gemini-nano-banana-3), lettering set in code. Gemini also did an art pass on the village. The video's voice is synthetic: Kokoro-82M, run locally.
+- Cover, title card and end card: made with Google Antigravity's image tool (its log names gemini-nano-banana-3), lettering set in code. Gemini also did an art pass on the village. The video's voice is synthetic: Kokoro-82M, run locally. The 8-bit Jingle Bells (James Pierpont, 1857, public domain) is our own arrangement, made by code; the game lettering uses Press Start 2P and VT323 (open licence).
 - Third-party code: OpenClaw, OpenShell, @openclaw/openshell-sandbox, poppler (`pdftotext`), zbar, qrcode, CairoSVG.
 - Pre-existing work: the idea of a phone-held "yes" and a pixel village of agents come from my private assistant project. All code here is new, written for this challenge.
 - Mock data only: the bank, the payees, the accounts and the family are made up (no US bank has a routing number starting with 99).

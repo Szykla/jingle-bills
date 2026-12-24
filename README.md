@@ -8,7 +8,7 @@ Entry for the DEV *OpenClaw Challenge: Round 2*. Everything runs on mock data an
 
 ![Jingle Bills](docs/cover.png)
 
-**[Watch the 1:40 demo](https://cdn.jsdelivr.net/gh/Szykla/jingle-bills@ebfc9a3e2737f4518b17d2694e31a7c54b22e9b0/docs/jingle-bills-demo.mp4)**
+**[Watch the 1:40 demo](https://cdn.jsdelivr.net/gh/Szykla/jingle-bills@main/docs/jingle-bills-demo.mp4)**
 
 ![the village during a sealed payment](docs/village-preview.png)
 
